@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDoS Guard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232563eb' d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+<script>try{var t=localStorage.getItem('ddg-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg><span>DDoS Guard</span></div>
+    <p class="muted" id="loginSite">Жүйеге кіру</p>
+    <label for="pw">Құпиясөз</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn primary" type="submit">Кіру</button>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg><span>DDoS Guard</span></div>
+    <nav>
+      <a href="#overview" data-page="overview">Шолу</a>
+      <a href="#events" data-page="events">Оқиғалар</a>
+      <a href="#blocked" data-page="blocked">Бұғат тізімі<span class="count" id="navBlocked">0</span></a>
+      <a href="#rules" data-page="rules">Ережелер</a>
+      <a href="#settings" data-page="settings">Баптаулар</a>
+      <a href="#sandbox" data-page="sandbox" id="navSandbox" hidden>Сынақ ортасы</a>
+    </nav>
+    <div class="side-foot">
+      <div><span class="muted">Хост</span> <b id="siteName">–</b></div>
+      <div><span class="muted">Нұсқа</span> <span id="ver">–</span> · <span id="uptime">–</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <button class="btn icon" id="menu" aria-label="Мәзір">&#9776;</button>
+      <h1 id="title">Шолу</h1>
+      <span class="chip ok" id="chip"><i></i><span>Қалыпты</span></span>
+      <span class="grow"></span>
+      <label class="inline" id="rangeWrap">Аралық
+        <select id="range"><option value="60">1 мин</option><option value="180">3 мин</option><option value="300" selected>5 мин</option><option value="600">10 мин</option></select>
+      </label>
+      <button class="btn" id="auto" aria-pressed="true">Автожаңарту: қосулы</button>
+      <button class="btn" id="theme" aria-label="Тақырыпты ауыстыру">Қараңғы тақырып</button>
+      <button class="btn" id="logout" hidden>Шығу</button>
+    </header>
+
+    <main class="view">
+
+      <section class="page" id="p-overview">
+        <div class="banner ok" id="banner" role="status"><div><b id="bnTitle">Жүйе қалыпты</b><span id="bnSub"></span></div></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="card">
+          <div class="card-h"><h2>Трафик, пакет/с</h2><div class="legend" id="legend"></div></div>
+          <div class="chart" id="chartMain"></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><div class="card-h"><h2>Ең белсенді көздер</h2><span class="muted" id="topNote"></span></div><div class="tw" id="top"></div></div>
+          <div class="stack">
+            <div class="card"><div class="card-h"><h2>Протоколдар құрамы</h2></div><div id="mix"></div></div>
+            <div class="card"><div class="card-h"><h2>Жүйе күйі</h2></div><dl class="kv" id="sysinfo"></dl></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-h"><h2>Соңғы оқиғалар</h2><a href="#events" class="link">Барлығы</a></div><div class="tw" id="recent"></div></div>
+      </section>
+
+      <section class="page" id="p-events" hidden>
+        <div class="card">
+          <div class="toolbar">
+            <select id="fLevel" aria-label="Деңгей"><option value="">Барлық деңгей</option><option>WARNING</option><option>INFO</option><option>ERROR</option><option>DEBUG</option></select>
+            <select id="fKind" aria-label="Түрі"><option value="">Барлық түр</option><option>block</option><option>unblock</option><option>anomaly</option><option>emergency</option><option>limits</option><option>config</option><option>auth</option><option>notify</option><option>sim</option><option>start</option><option>engine</option><option>whitelist</option></select>
+            <input id="fIp" placeholder="IP бойынша сүзгі" aria-label="IP">
+            <input id="fQ" placeholder="Хабарлама бойынша іздеу" aria-label="Іздеу">
+            <span class="grow"></span><span class="muted" id="evCount"></span>
+            <a class="btn" id="evCsv" href="/api/export/events.csv">CSV жүктеу</a>
+          </div>
+          <div class="tw" id="evTable"></div>
+        </div>
+      </section>
+
+      <section class="page" id="p-blocked" hidden>
+        <div class="card">
+          <div class="toolbar">
+            <input id="bIp" placeholder="IPv4, мысалы 203.0.113.7" aria-label="IP" inputmode="decimal">
+            <input id="bReason" placeholder="Себебі (міндетті емес)" aria-label="Себебі">
+            <button class="btn danger" id="bAdd">Бұғаттау</button>
+            <span class="grow"></span>
+            <a class="btn" id="blCsv" href="/api/export/blocked.csv">CSV жүктеу</a>
+          </div>
+          <div class="tw" id="blTable"></div>
+        </div>
+      </section>
+
+      <section class="page" id="p-rules" hidden>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-h"><h2>IP бойынша трафикті шектеу</h2><span class="chip" id="limChip"><i></i><span>өшірулі</span></span></div>
+            <p class="muted">Бір көзден келетін пакет жиілігін және қосылым санын брандмауэр деңгейінде шектейді. Конфигурациядағы шектер қолданылады.</p>
+            <div class="tw"><table><thead><tr><th>Ереже</th><th>Шек</th></tr></thead><tbody id="limList"></tbody></table></div>
+            <div class="btnrow"><button class="btn primary" id="limOn">Қосу</button><button class="btn" id="limOff">Өшіру</button></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Төтенше режим (таралған шабуыл)</h2><span class="chip" id="emChip"><i></i><span>өшірулі</span></span></div>
+            <p class="muted">Жеке IP шектен аспаса да жалпы трафик мен бірегей IP саны күрт өссе, барлық SYN пакетке жалпы шек қойылады. Режим автоматты қосылып, тыныштық орнағанда өшеді.</p>
+            <dl class="kv" id="emInfo"></dl>
+          </div>
+        </div>
+        <div class="card"><div class="card-h"><h2>Брандмауэр командалары</h2><span class="muted" id="fwInfo"></span></div><pre class="cmd" id="cmds"></pre></div>
+      </section>
+
+      <section class="page" id="p-settings" hidden>
+        <form id="cfgForm" class="card" autocomplete="off" novalidate>
+          <fieldset><legend>Анықтау шектері (бір IP үшін)</legend><div class="fields" id="gDetect"></div></fieldset>
+          <fieldset><legend>Бұғат</legend><div class="fields" id="gBlock"></div></fieldset>
+          <fieldset><legend>Жалпы трафик және төтенше режим</legend><div class="fields" id="gGlobal"></div></fieldset>
+          <fieldset><legend>Ақ тізім</legend>
+            <div class="field wide"><label for="whitelist">IP немесе желі (CIDR), әр жолға біреуден</label><textarea id="whitelist" name="whitelist" rows="4" spellcheck="false"></textarea><span class="hint">Бұл мекенжайлар ешқашан бұғатталмайды. Өз IP-іңізді қосыңыз.</span><span class="ferr" data-for="whitelist"></span></div>
+          </fieldset>
+          <fieldset><legend>Хабарландырулар</legend><div class="fields" id="gNotify"></div>
+            <div class="btnrow"><button type="button" class="btn" id="notifyTest">Сынақ хабарламасын жіберу</button></div></fieldset>
+          <div class="formbar"><span class="msg" id="cfgMsg" role="status"></span><button type="submit" class="btn primary" id="cfgSave">Сақтау</button></div>
+        </form>
+      </section>
+
+      <section class="page" id="p-sandbox" hidden>
+        <div class="card">
+          <div class="card-h"><h2>Трафик сценарийлері</h2><span class="muted">Синтетикалық деректер, нақты желіге ештеңе жіберілмейді</span></div>
+          <div class="sc-list" id="scList"></div>
+          <div class="toolbar"><label class="inline">Ұзақтығы <select id="scDur"><option value="20">20 с</option><option value="40" selected>40 с</option><option value="60">60 с</option><option value="120">120 с</option></select></label>
+            <button class="btn primary" id="scRun">Сценарийді іске қосу</button></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>

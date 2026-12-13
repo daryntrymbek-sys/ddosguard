@@ -1,0 +1,19 @@
+{
+  "interval": 1.0,
+  "window": 3,
+  "pps_per_ip": 100,
+  "syn_per_ip": 30,
+  "udp_per_ip": 100,
+  "icmp_per_ip": 20,
+  "conn_per_ip": 100,
+  "strikes": 2,
+  "block_ttl": 600,
+  "max_blocks": 1000,
+  "z_threshold": 3.5,
+  "min_pps": 500,
+  "global_syn_cap": 800,
+  "whitelist": ["127.0.0.1"],
+  "whitelist_private": false,
+  "backend": "dryrun",
+  "data_dir": "data"
+}

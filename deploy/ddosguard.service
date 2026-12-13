@@ -1,0 +1,18 @@
+[Unit]
+Description=DDoS Guard: DDoS анықтау және трафикті шектеу
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ddosguard
+# Алдымен dry-run режимінде тексеріңіз: --apply белгісін алып тастаңыз
+ExecStart=/usr/bin/python3 -m ddosguard --backend iptables --apply monitor --source proc --limits
+Restart=on-failure
+RestartSec=5
+User=root
+NoNewPrivileges=false
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

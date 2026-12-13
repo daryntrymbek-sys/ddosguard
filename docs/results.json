@@ -1,0 +1,413 @@
+{
+ "E1": {
+  "syn_flood": {
+   "runs": 30,
+   "recall": 1.0,
+   "fp": 0,
+   "delay_mean": 1,
+   "delay_max": 1,
+   "raw_mean": 1721,
+   "pass_mean": 224,
+   "reduction": 0.87
+  },
+  "udp_flood": {
+   "runs": 30,
+   "recall": 1.0,
+   "fp": 0,
+   "delay_mean": 1,
+   "delay_max": 1,
+   "raw_mean": 3225,
+   "pass_mean": 225,
+   "reduction": 0.93
+  },
+  "icmp_flood": {
+   "runs": 30,
+   "recall": 1.0,
+   "fp": 0,
+   "delay_mean": 1,
+   "delay_max": 1,
+   "raw_mean": 1025,
+   "pass_mean": 225,
+   "reduction": 0.78
+  },
+  "http_flood": {
+   "runs": 30,
+   "recall": 1.0,
+   "fp": 0,
+   "delay_mean": 1,
+   "delay_max": 1,
+   "raw_mean": 3428,
+   "pass_mean": 226,
+   "reduction": 0.934
+  }
+ },
+ "E2": {
+  "runs": 100,
+  "seconds": 600,
+  "fp_blocks": 0,
+  "spike_ticks": 0,
+  "emergency": 0
+ },
+ "E3": {
+  "400": {
+   "emergency": 15,
+   "runs": 15,
+   "delay_mean": 1,
+   "raw_mean": 4734,
+   "pass_mean": 1624,
+   "syn_pass": 0.12
+  },
+  "800": {
+   "emergency": 15,
+   "runs": 15,
+   "delay_mean": 1,
+   "raw_mean": 4734,
+   "pass_mean": 1723,
+   "syn_pass": 0.25
+  },
+  "1600": {
+   "emergency": 15,
+   "runs": 15,
+   "delay_mean": 1,
+   "raw_mean": 4734,
+   "pass_mean": 2758,
+   "syn_pass": 0.5
+  },
+  "3200": {
+   "emergency": 15,
+   "runs": 15,
+   "delay_mean": 1,
+   "raw_mean": 4734,
+   "pass_mean": 4726,
+   "syn_pass": 1.0
+  }
+ },
+ "E3b": {
+  "emergency": 15,
+  "runs": 15,
+  "syn_pass": 1.0,
+  "blocked": 0
+ },
+ "E4": {
+  "10": {
+   "normal_fp_runs": 0,
+   "low_rate_detected": 30,
+   "heavy_fp_runs": 30,
+   "runs": 30
+  },
+  "20": {
+   "normal_fp_runs": 0,
+   "low_rate_detected": 30,
+   "heavy_fp_runs": 30,
+   "runs": 30
+  },
+  "30": {
+   "normal_fp_runs": 0,
+   "low_rate_detected": 30,
+   "heavy_fp_runs": 30,
+   "runs": 30
+  },
+  "50": {
+   "normal_fp_runs": 0,
+   "low_rate_detected": 0,
+   "heavy_fp_runs": 30,
+   "runs": 30
+  },
+  "100": {
+   "normal_fp_runs": 0,
+   "low_rate_detected": 0,
+   "heavy_fp_runs": 30,
+   "runs": 30
+  },
+  "200": {
+   "normal_fp_runs": 0,
+   "low_rate_detected": 0,
+   "heavy_fp_runs": 0,
+   "runs": 30
+  }
+ },
+ "E5": [
+  {
+   "ips": 100,
+   "ms": 0.1
+  },
+  {
+   "ips": 1000,
+   "ms": 1.3
+  },
+  {
+   "ips": 10000,
+   "ms": 18.6
+  },
+  {
+   "ips": 50000,
+   "ms": 104.5
+  }
+ ],
+ "E6": [
+  {
+   "rate": 1000,
+   "sent": 999,
+   "captured": 999,
+   "pct": 100.0
+  },
+  {
+   "rate": 5000,
+   "sent": 4999,
+   "captured": 4999,
+   "pct": 100.0
+  },
+  {
+   "rate": 20000,
+   "sent": 19999,
+   "captured": 19999,
+   "pct": 100.0
+  },
+  {
+   "rate": 50000,
+   "sent": 49999,
+   "captured": 49999,
+   "pct": 100.0
+  },
+  {
+   "rate": 100000,
+   "sent": 99965,
+   "captured": 99965,
+   "pct": 100.0
+  }
+ ],
+ "E7": {
+  "syn": [
+   {
+    "tick": 58,
+    "raw": 200,
+    "pps": 200,
+    "syn": 8,
+    "unique": 51,
+    "z": -1.3,
+    "spike": false,
+    "blocked": 0,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 59,
+    "raw": 243,
+    "pps": 243,
+    "syn": 15,
+    "unique": 52,
+    "z": 1.1,
+    "spike": false,
+    "blocked": 0,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 60,
+    "raw": 1683,
+    "pps": 1683,
+    "syn": 1458,
+    "unique": 55,
+    "z": 82.0,
+    "spike": true,
+    "blocked": 0,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 61,
+    "raw": 1829,
+    "pps": 1829,
+    "syn": 1635,
+    "unique": 53,
+    "z": 90.2,
+    "spike": true,
+    "blocked": 1,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 62,
+    "raw": 1937,
+    "pps": 216,
+    "syn": 11,
+    "unique": 50,
+    "z": -0.4,
+    "spike": false,
+    "blocked": 1,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 63,
+    "raw": 1687,
+    "pps": 221,
+    "syn": 9,
+    "unique": 51,
+    "z": -0.2,
+    "spike": false,
+    "blocked": 1,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 64,
+    "raw": 1589,
+    "pps": 202,
+    "syn": 7,
+    "unique": 49,
+    "z": -1.2,
+    "spike": false,
+    "blocked": 1,
+    "emergency": false,
+    "syn_pass": 1.0
+   }
+  ],
+  "dist": [
+   {
+    "tick": 58,
+    "raw": 200,
+    "pps": 200,
+    "syn": 8,
+    "unique": 51,
+    "z": -1.3,
+    "spike": false,
+    "blocked": 0,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 59,
+    "raw": 243,
+    "pps": 243,
+    "syn": 15,
+    "unique": 52,
+    "z": 1.1,
+    "spike": false,
+    "blocked": 0,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 60,
+    "raw": 4671,
+    "pps": 4671,
+    "syn": 3058,
+    "unique": 1554,
+    "z": 250.0,
+    "spike": true,
+    "blocked": 0,
+    "emergency": false,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 61,
+    "raw": 4714,
+    "pps": 4714,
+    "syn": 3125,
+    "unique": 1550,
+    "z": 252.4,
+    "spike": true,
+    "blocked": 0,
+    "emergency": true,
+    "syn_pass": 1.0
+   },
+   {
+    "tick": 62,
+    "raw": 4691,
+    "pps": 1722,
+    "syn": 110,
+    "unique": 1447,
+    "z": 84.2,
+    "spike": true,
+    "blocked": 0,
+    "emergency": true,
+    "syn_pass": 0.26
+   },
+   {
+    "tick": 63,
+    "raw": 4721,
+    "pps": 1717,
+    "syn": 106,
+    "unique": 1430,
+    "z": 83.9,
+    "spike": true,
+    "blocked": 0,
+    "emergency": true,
+    "syn_pass": 0.257
+   },
+   {
+    "tick": 64,
+    "raw": 4737,
+    "pps": 1715,
+    "syn": 112,
+    "unique": 1444,
+    "z": 83.8,
+    "spike": true,
+    "blocked": 0,
+    "emergency": true,
+    "syn_pass": 0.255
+   }
+  ],
+  "events_syn": [
+   {
+    "ts": "2026-10-17 17:56:15",
+    "level": "INFO",
+    "kind": "start",
+    "ip": null,
+    "msg": "Жүйе іске қосылды: дереккөз=sim, бэкенд=dryrun, нақты режим=жоқ (dry-run)"
+   },
+   {
+    "ts": "2026-10-17 17:56:15",
+    "level": "WARNING",
+    "kind": "anomaly",
+    "ip": null,
+    "msg": "Трафик аномалиясы: 1683 пакет/с (z=82.0), бірегей IP: 55"
+   },
+   {
+    "ts": "2026-10-17 17:56:15",
+    "level": "WARNING",
+    "kind": "block",
+    "ip": "10.9.9.9",
+    "msg": "IP бұғатталды: SYN flood (1024.7/с)"
+   },
+   {
+    "ts": "2026-10-17 17:56:15",
+    "level": "INFO",
+    "kind": "anomaly",
+    "ip": null,
+    "msg": "Трафик қалыпты деңгейге оралды"
+   }
+  ],
+  "events_dist": [
+   {
+    "ts": "2026-10-17 17:56:15",
+    "level": "INFO",
+    "kind": "start",
+    "ip": null,
+    "msg": "Жүйе іске қосылды: дереккөз=sim, бэкенд=dryrun, нақты режим=жоқ (dry-run)"
+   },
+   {
+    "ts": "2026-10-17 17:56:15",
+    "level": "WARNING",
+    "kind": "anomaly",
+    "ip": null,
+    "msg": "Трафик аномалиясы: 4671 пакет/с (z=250.0), бірегей IP: 1554"
+   },
+   {
+    "ts": "2026-10-17 17:56:15",
+    "level": "WARNING",
+    "kind": "emergency",
+    "ip": null,
+    "msg": "Таралған шабуыл: SYN жалпы шегі қосылды (800/с)"
+   },
+   {
+    "ts": "2026-10-17 17:56:16",
+    "level": "INFO",
+    "kind": "emergency",
+    "ip": null,
+    "msg": "Төтенше шектеу өшірілді, трафик қалыпты"
+   }
+  ]
+ }
+}
